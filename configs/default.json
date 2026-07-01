@@ -1,0 +1,47 @@
+﻿{
+  "run_name": "synthetic-subject-independent-demo",
+  "random_seed": 7,
+  "dataset": {
+    "kind": "synthetic",
+    "n_subjects": 4,
+    "n_sessions": 2,
+    "n_trials_per_gesture": 3,
+    "gestures": ["rest", "open", "close", "pinch"],
+    "n_channels": 8,
+    "sampling_rate_hz": 200,
+    "trial_seconds": 2.0
+  },
+  "windowing": {
+    "window_ms": 200,
+    "stride_ms": 100
+  },
+  "split": {
+    "method": "subject_group_kfold",
+    "n_splits": 4,
+    "calibration_fraction": 0.34
+  },
+  "models": ["lda", "logistic_regression", "random_forest"],
+  "features": {
+    "zero_crossing_threshold": 0.01,
+    "slope_sign_threshold": 0.01
+  },
+  "artifacts_dir": "artifacts/runs",
+  "abstention_thresholds": [0.5, 0.6, 0.7, 0.8, 0.9],
+  "robustness": [
+    {
+      "name": "flatline_channel_1",
+      "kind": "drop_channels",
+      "channels": [0]
+    },
+    {
+      "name": "additive_noise_20db",
+      "kind": "additive_noise_snr",
+      "snr_db": 20.0
+    },
+    {
+      "name": "channel_1_half_gain",
+      "kind": "channel_gain",
+      "gains": {"0": 0.5}
+    }
+  ]
+}

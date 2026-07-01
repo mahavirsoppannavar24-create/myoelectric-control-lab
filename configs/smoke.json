@@ -1,0 +1,37 @@
+﻿{
+  "run_name": "synthetic-smoke",
+  "random_seed": 3,
+  "dataset": {
+    "kind": "synthetic",
+    "n_subjects": 3,
+    "n_sessions": 1,
+    "n_trials_per_gesture": 1,
+    "gestures": ["rest", "open", "close"],
+    "n_channels": 4,
+    "sampling_rate_hz": 100,
+    "trial_seconds": 1.0
+  },
+  "windowing": {
+    "window_ms": 200,
+    "stride_ms": 200
+  },
+  "split": {
+    "method": "subject_group_kfold",
+    "n_splits": 3,
+    "calibration_fraction": 0.5
+  },
+  "models": ["lda", "logistic_regression"],
+  "features": {
+    "zero_crossing_threshold": 0.01,
+    "slope_sign_threshold": 0.01
+  },
+  "artifacts_dir": "artifacts/runs",
+  "abstention_thresholds": [0.5, 0.7, 0.9],
+  "robustness": [
+    {
+      "name": "flatline_channel_1",
+      "kind": "drop_channels",
+      "channels": [0]
+    }
+  ]
+}
